@@ -8,7 +8,7 @@ export default function Home() {
       <Header />
       {/* <main className="flex flex-1 w-full max-w-3xl flex-col justify-between py-32 px-16 bg-white dark:bg-black sm:items-start"> */}
       <main className="flex-1 overflow-y-auto">
-        
+        <Hero />
       </main>
     </div>
   );
