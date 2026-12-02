@@ -1,6 +1,7 @@
 import { Hero } from "@/components/Hero";
 import { Header } from "@/components/Header";
 import { About } from "@/components/About";
+import { Skills } from "@/components/Skills";
 
 export default function Home() {
   return (
@@ -11,6 +12,7 @@ export default function Home() {
       <main className="flex-1 overflow-y-auto">
         <Hero />
         <About />
+        <Skills />
       </main>
     </div>
   );
