@@ -3,9 +3,9 @@ import Image from "next/image";
 export function About() {
     return (
         // <section id="about" className="bg-base-200 flex space-x-10 px-10 py-10">
-        <section id="about" className="bg-base-200 flex flex-col lg:flex-row gap-10 space-x-10 max-w-7xl mx-auto px-10 py-20 min-w-screen">
+        <section id="about" className="bg-base-200 flex flex-col lg:flex-row gap-10 space-x-10 mx-auto px-10 py-20 w-full">
             <div>
-                <h2 className="text-4xl font-bold mb-8 border-b-2 border-gray-50">About Me</h2>
+                <h2 className="text-4xl font-bold mb-8 border-b-2 border-base-content">About Me</h2>
                 <div className="space-y-4">
                     <p>
                         I'm a Computer Science student at Lakehead University
@@ -34,7 +34,7 @@ export function About() {
                     </p>
                 </div>
                 {/* Add the actual resume to public I guess and reference it in the anchor element */}
-                <a className="btn" href="#" download>Download Resume</a>
+                <a className="btn btn-neutral mt-6" href="#" download>Download Resume</a>
             </div>
             <Image className="rounded-2xl" src="/images/placeholder.jpg" alt="Portfolio Image" width={400} height={400} loading="eager"></Image>
         </section>

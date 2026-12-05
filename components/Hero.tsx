@@ -7,7 +7,7 @@ export function Hero() {
                 <div className="hover-3d ml-5 mr-5">
                     {/* content */}
                     <figure className="max-w-200 rounded-2xl">
-                        <Image src="/images/placeholder.jpg" alt="Portfolio Image" width={600} height={600}></Image>
+                        <Image src="/images/placeholder.jpg" alt="Hero Image" width={600} height={600} loading="eager"></Image>
                     </figure>
                     {/* 8 empty divs needed for the 3D effect */}
                     <div></div>

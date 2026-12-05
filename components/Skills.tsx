@@ -1,7 +1,7 @@
 export function Skills() {
     return (
         <section id="skills" className="bg-base-200 w-full flex flex-col justify-center items-center">
-            <h2>Skills</h2>
+            <h2 className="text-4xl font-bold mb-8">Skills</h2>
             <div className="flex flex-col lg:flex-row gap-5">
                 <div>
                     <h3>Languages & Frameworks</h3>
