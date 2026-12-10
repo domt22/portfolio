@@ -1,5 +1,35 @@
 @import "tailwindcss";
-@plugin "daisyui";
+@plugin "daisyui" {
+  themes: dark, corporate, wireframe, dracula, night, cmyk, business, lofi, nord, retro, fantasy, acid, cupcake, pastel;
+}
+
+@plugin "daisyui/theme" {
+  name: "mytheme";
+  /* default: true; set as default theme */
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-primary: #7fa5fe;
+  --color-primary-content: #060a16;
+  --color-secondary: #fd62ba;
+  --color-secondary-content: #16030d;
+  --color-accent: #e1ffae;
+  --color-accent-content: #12160b;
+  --color-neutral: #262931;
+  --color-neutral-content: #cfd0d2;
+  --color-base-100: #f1dede;
+  --color-base-200: #d1c1c1;
+  --color-base-300: #b3a5a5;
+  --color-base-content: #141212;
+  --color-info: #2563EB;
+  --color-info-content: #d2e2ff;
+  --color-success: #16A34A;
+  --color-success-content: #000a02;
+  --color-warning: #D97706;
+  --color-warning-content: #110500;
+  --color-error: #DC2626;
+  --color-error-content: #ffd9d4;
+}
 
 
 :root {
@@ -12,13 +42,18 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Typography Scale */
+  --text-display: 4rem;      /* For Hero/Main Titles */
+  --text-heading: 2.5rem;    /* For Section Titles */
+  --text-subheading: 1.5rem; /* For Sub-headers */
+  --text-body: 1.125rem;     /* For standard reading text */
+  --text-small: 0.875rem;    /* For captions/footer */
+
+  /* Font Weights */
+  --font-weight-bold: 700;
+  --font-weight-medium: 500;
+  
 }
 
 body {
