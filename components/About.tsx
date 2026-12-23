@@ -64,7 +64,7 @@ export function About() {
       <div className="max-w-6xl mx-auto">
         {/* TOP SECTION: Split About Me */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-20">
-          <div className="lg:col-span-5 relative group">
+          <div className="lg:col-span-5 relative group w-full max-w-sm mx-auto lg:max-w-none">
             <div className="relative z-10 overflow-hidden rounded-3xl border border-base-300 shadow-2xl">
               <Image
                 className="w-full h-auto object-cover transition-transform duration-700"
@@ -72,7 +72,7 @@ export function About() {
                 alt="Dominykas Tiapkov"
                 width={500}
                 height={600}
-                priority
+                sizes="(min-width: 1024px) 450px, (min-width: 432px) 384px, 90vw"
               />
             </div>
             <div className="pointer-events-none absolute -bottom-6 -right-6 w-32 h-32 bg-primary/10 rounded-full blur-3xl" />
@@ -126,7 +126,7 @@ export function About() {
                 role="tab"
                 aria-selected={activeTab === 'experience'}
                 onClick={() => setActiveTab('experience')}
-                className={`px-8 py-3 rounded-xl text-sm font-bold transition-all duration-300 ${
+                className={`px-5 sm:px-8 py-3 rounded-xl text-sm font-bold transition-all duration-300 ${
                   activeTab === 'experience'
                     ? 'bg-base-100 text-primary shadow-md'
                     : 'text-base-content/50 hover:text-base-content'
@@ -139,7 +139,7 @@ export function About() {
                 role="tab"
                 aria-selected={activeTab === 'education'}
                 onClick={() => setActiveTab('education')}
-                className={`px-8 py-3 rounded-xl text-sm font-bold transition-all duration-300 ${
+                className={`px-5 sm:px-8 py-3 rounded-xl text-sm font-bold transition-all duration-300 ${
                   activeTab === 'education'
                     ? 'bg-base-100 text-primary shadow-md'
                     : 'text-base-content/50 hover:text-base-content'
@@ -163,7 +163,7 @@ export function About() {
                     className="relative flex flex-col md:flex-row items-center group"
                   >
                     <div
-                      className={`md:w-1/2 order-2 md:text-left ${
+                      className={`md:w-1/2 order-2 text-center md:text-left ${
                         isLeft
                           ? 'md:pr-12 md:order-1 md:text-right flex flex-col md:items-end'
                           : 'md:pl-12 md:order-3 flex flex-col md:items-start'
