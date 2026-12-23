@@ -4,19 +4,19 @@ const skillCategories = [
     skills: ["Java", "C/C++", "C#", "JavaScript", "TypeScript", "Python", "SQL"]
   },
   {
-    title: "Frameworks & Runtimes", // Or "Frameworks & Libraries"
+    title: "Frameworks",
     skills: ["Spring Boot", "Next.js", "React.js", "Node.js", "Express"]
   },
   {
-    title: "Databases & Storage",
+    title: "Databases",
     skills: ["PostgreSQL", "MongoDB", "MSSQL", "MySQL"]
   },
   {
-    title: "Tools, Cloud & DevOps",
+    title: "Tools",
     skills: ["Git", "GitHub", "Postman", "Docker", "Kubernetes", "Azure", "AWS"]
   },
   {
-    title: "Methodologies & Practices",
+    title: "Practices",
     skills: ["Agile", "Waterfall", "System Design", "Code Review"]
   }
 ];
@@ -28,18 +28,18 @@ export function Skills() {
         {/* Section Header - Minimalist & Bold */}
         <div className="mb-12 md:mb-24 text-center md:text-left">
           <h2 className="text-5xl md:text-7xl font-bold tracking-tighter text-base-content">
-            Capabilities.
+            Skills.
           </h2>
-          <p className="mt-6 text-lg text-base-content/50 max-w-lg mx-auto md:mx-0 leading-relaxed">
+          <p className="mt-6 text-lg text-base-content/70 max-w-lg mx-auto md:mx-0 leading-relaxed">
             Specializing in building scalable, high-performance backend systems
             and modern, interactive web interfaces.
           </p>
         </div>
 
-        {/* 2 columns on phones, 3 on tablets, 5 on wide screens. Centered on phones only */}
-        <div className="flex flex-wrap justify-center md:justify-start text-center md:text-left gap-x-6 md:gap-x-8 gap-y-12 md:gap-y-20">
+        {/* 2 columns on phones, 3 on tablets, 5 spread edge to edge from the large breakpoint */}
+        <div className="flex flex-wrap justify-center lg:justify-between text-center lg:text-left gap-x-6 md:gap-x-8 lg:gap-x-4 gap-y-12 md:gap-y-20">
           {skillCategories.map((category, idx) => (
-            <div key={idx} className="flex flex-col space-y-4 md:space-y-8 w-[calc((100%-1.5rem)/2)] md:w-[calc((100%-4rem)/3)] xl:w-[calc((100%-8rem)/5)]">
+            <div key={idx} className="flex flex-col space-y-4 md:space-y-8 w-[calc((100%-1.5rem)/2)] md:w-[calc((100%-4rem)/3)] lg:w-auto">
               {/* Category Label - Small, uppercase, spaced out */}
               <h3 className="text-xs uppercase tracking-widest sm:tracking-[0.3em] text-primary font-bold opacity-80">
                 {category.title}
@@ -50,7 +50,7 @@ export function Skills() {
                 {category.skills.map((skill) => (
                   <li
                     key={skill}
-                    className="text-lg sm:text-2xl md:text-3xl font-medium text-base-content/70 hover:text-primary transition-all duration-300 cursor-default group flex items-center justify-center md:justify-start"
+                    className="text-lg sm:text-2xl md:text-3xl lg:text-2xl xl:text-3xl font-medium text-base-content/70 hover:text-primary transition-all duration-300 cursor-default group flex items-center justify-center lg:justify-start"
                   >
                     <span className="w-0 h-px bg-primary transition-all duration-300" />
                     {skill}

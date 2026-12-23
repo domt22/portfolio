@@ -9,8 +9,8 @@
   prefersdark: false;
   color-scheme: light;
 
-  --color-primary: #7fa5fe;
-  --color-primary-content: #060a16;
+  --color-primary: #2f55c4;
+  --color-primary-content: #ffffff;
   --color-secondary: #fd62ba;
   --color-secondary-content: #16030d;
   --color-accent: #e1ffae;
@@ -70,7 +70,6 @@ body {
   background: var(--background);
   color: var(--foreground);
   background-color: var(--color-base-100);
-  font-family: Arial, Helvetica, sans-serif;
 }
 
 /* Scrolling */

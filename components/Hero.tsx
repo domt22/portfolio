@@ -2,7 +2,7 @@ import ChipHeroLoader from "./ChipHeroLoader";
 
 export function Hero() {
   return (
-    <section id="hero" className="relative min-h-full flex items-center overflow-hidden bg-base-100">
+    <section id="hero" className="relative min-h-[calc(100svh-4rem)] lg:min-h-[calc(100svh-4.125rem)] flex items-center overflow-hidden bg-base-100">
       <div className="container mx-auto px-6 md:px-12 py-12 md:py-20">
         <div className="flex flex-col-reverse lg:flex-row-reverse items-center gap-15 lg:gap-30">
           
@@ -19,7 +19,7 @@ export function Hero() {
                 Dominykas <span className="text-primary">Tiapkov</span>
               </h1>
               <h2 className="text-2xl md:text-3xl font-medium text-base-content/80">
-                Software & Embedded Engineer
+                Software & Embedded Developer
               </h2>
             </div>
 
@@ -33,7 +33,7 @@ export function Hero() {
               <a href="#projects" className="btn btn-primary px-8">
                 View my projects
               </a>
-              <a href="#contact" className="btn btn-outline btn-secondary px-8">
+              <a href="#contact" className="btn btn-outline px-8">
                 Contact me
               </a>
             </div>

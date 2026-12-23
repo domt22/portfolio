@@ -62,7 +62,7 @@ export function Projects() {
               <div className="lg:col-span-3">
                 <div className="flex flex-wrap gap-2">
                   {p.technologies.map((tech) => (
-                    <span key={tech} className="text-sm font-medium text-base-content/40 group-hover:text-base-content/80 transition-colors duration-300 after:content-['_•'] last:after:hidden">
+                    <span key={tech} className="text-sm font-medium text-base-content/70 group-hover:text-base-content transition-colors duration-300 after:content-['_•'] last:after:hidden">
                       {tech}
                     </span>
                     

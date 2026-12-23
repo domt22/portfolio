@@ -34,7 +34,7 @@ export function Footer() {
 				{/* Left Side: The Call to Action */}
 				<div className="text-center md:text-left">
 				<h2 className="text-4xl lg:text-5xl font-bold tracking-tighter text-base-content mb-6">
-					Let's build <br />
+					Let&apos;s build <br />
 					<span className="text-primary">something great.</span>
 				</h2>
 					<p className="text-lg text-base-content/60 max-w-sm mx-auto md:mx-0">
@@ -66,7 +66,7 @@ export function Footer() {
 			</div>
 
 			{/* Bottom Bar: Copyright & Minimalist Divider */}
-			<div className="pt-8 border-t border-base-300 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-base-content/40">
+			<div className="pt-8 border-t border-base-300 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-base-content/70">
 				<p>© {currentYear} Dominykas Tiapkov</p>
 				<div className="flex gap-6">
 					<span className="hover:text-primary transition-colors cursor-default">Available for work</span>

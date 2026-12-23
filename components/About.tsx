@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { FaGraduationCap, FaCode, FaServer, FaMicrochip, FaBriefcase } from 'react-icons/fa';
+import { FaGraduationCap, FaMicrochip, FaBriefcase } from 'react-icons/fa';
 
 interface TimelineEntry {
   period: string;
@@ -114,7 +114,7 @@ export function About() {
         <div className="mt-20 pt-20 border-t border-base-300">
           <div className="text-center mb-10">
             <h2 className="text-3xl font-bold tracking-tighter text-base-content">The Journey</h2>
-            <p className="text-base-content/50 mt-2">
+            <p className="text-base-content/70 mt-2">
               A timeline of my academic and technical evolution.
             </p>
           </div>
@@ -129,7 +129,7 @@ export function About() {
                 className={`px-5 sm:px-8 py-3 rounded-xl text-sm font-bold transition-all duration-300 ${
                   activeTab === 'experience'
                     ? 'bg-base-100 text-primary shadow-md'
-                    : 'text-base-content/50 hover:text-base-content'
+                    : 'text-base-content/70 hover:text-base-content'
                 }`}
               >
                 Experience
@@ -142,7 +142,7 @@ export function About() {
                 className={`px-5 sm:px-8 py-3 rounded-xl text-sm font-bold transition-all duration-300 ${
                   activeTab === 'education'
                     ? 'bg-base-100 text-primary shadow-md'
-                    : 'text-base-content/50 hover:text-base-content'
+                    : 'text-base-content/70 hover:text-base-content'
                 }`}
               >
                 Education
