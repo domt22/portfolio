@@ -23,7 +23,7 @@ export function Header() {
                         </label>
 
                         {/* Desktop logo */}
-                        <a href="/" className="btn btn-ghost text-xl font-bold tracking-tighter border hover:scale-110 transition-transform size-12 rounded-full hover:invert hidden lg:flex">DT</a>
+                        <a href="#top" className="btn btn-ghost text-xl font-bold tracking-tighter border hover:scale-110 transition-transform size-12 rounded-full hover:invert hidden lg:flex">DT</a>
                     </div>
 
                     {/* Desktop menu */}
@@ -42,7 +42,7 @@ export function Header() {
                             Let&apos;s Talk
                         </a>
                         {/* Mobile logo orb */}
-                        <a href="/" className={`${orb} text-xl font-bold tracking-tighter active:scale-95 lg:hidden`}>DT</a>
+                        <a href="#top" className={`${orb} text-xl font-bold tracking-tighter active:scale-95 lg:hidden`}>DT</a>
                     </div>
                 </div>
 
