@@ -1,58 +1,66 @@
+const skillCategories = [
+  {
+    title: "Languages",
+    skills: ["Java", "C/C++", "C#", "JavaScript", "TypeScript", "Python", "SQL"]
+  },
+  {
+    title: "Frameworks & Runtimes", // Or "Frameworks & Libraries"
+    skills: ["Spring Boot", "Next.js", "React.js", "Node.js", "Express"]
+  },
+  {
+    title: "Databases & Storage",
+    skills: ["PostgreSQL", "MongoDB", "MSSQL", "MySQL"]
+  },
+  {
+    title: "Tools, Cloud & DevOps",
+    skills: ["Git", "GitHub", "Postman", "Docker", "Kubernetes", "Azure", "AWS"]
+  },
+  {
+    title: "Methodologies & Practices",
+    skills: ["Agile", "Waterfall", "System Design", "Code Review"]
+  }
+];
+
 export function Skills() {
-    return (
-        <section id="skills" className="bg-base-200 w-full flex flex-col justify-center items-center">
-            <h2 className="text-4xl font-bold mb-8">Skills</h2>
-            <div className="flex flex-col lg:flex-row gap-5">
-                <div>
-                    <h3>Languages & Frameworks</h3>
-                    <div className="flex flex-wrap gap-2">
-                        <div className="badge badge-primary">Java</div>
-                        <div className="badge badge-primary">Spring Boot</div>
-                        <div className="badge badge-primary">C/C++</div>
-                        <div className="badge badge-primary">C#</div>
-                        <div className="badge badge-primary">JavaScript</div>
-                        <div className="badge badge-primary">Typescript</div>
-                        <div className="badge badge-primary">Next.js</div>
-                        <div className="badge badge-primary">React.js</div>
-                        <div className="badge badge-primary">Express</div>
-                        <div className="badge badge-primary">Node.js</div>
-                        <div className="badge badge-primary">Python</div>
-                        <div className="badge badge-primary">SQL</div>
-                    </div>
-                </div>
-                <div>
-                    <h3>Databases & Storage</h3>
-                    <div className="flex flex-wrap gap-2">
-                        <div className="badge badge-primary">PostgreSQL</div>
-                        <div className="badge badge-primary">MongoDB</div>
-                        <div className="badge badge-primary">MSSQL</div>
-                        <div className="badge badge-primary">MySQL</div>
-                    </div>
-                </div>
+  return (
+    <section id="skills" className="py-32 px-6 bg-base-100 w-full flex flex-col items-center">
+      <div className="max-w-6xl w-full">
+        {/* Section Header - Minimalist & Bold */}
+        <div className="mb-24">
+          <h2 className="text-5xl md:text-7xl font-bold tracking-tighter text-base-content">
+            Capabilities.
+          </h2>
+          <p className="mt-6 text-lg text-base-content/50 max-w-lg leading-relaxed">
+            Specializing in building scalable, high-performance backend systems 
+            and modern, interactive web interfaces.
+          </p>
+        </div>
+
+        {/* The Grid - Using a 4-column layout for desktop to spread the text out */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-x-12 gap-y-20">
+          {skillCategories.map((category, idx) => (
+            <div key={idx} className="flex flex-col space-y-8">
+              {/* Category Label - Small, uppercase, spaced out */}
+              <h3 className="text-xs uppercase tracking-[0.3em] text-primary font-bold opacity-80">
+                {category.title}
+              </h3>
+              
+              {/* Skill List - Large, clean, and impactful */}
+              <ul className="space-y-3">
+                {category.skills.map((skill) => (
+                  <li 
+                    key={skill} 
+                    className="text-2xl md:text-3xl font-medium text-base-content/70 hover:text-primary transition-all duration-300 cursor-default group flex items-center"
+                  >
+                    <span className="w-0 h-px bg-primary transition-all duration-300" />
+                    {skill}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="flex gap-5">
-                <div>
-                    <h3>Tools, Cloud & DevOps</h3>
-                    <div className="flex flex-wrap gap-2">
-                        <div className="badge badge-primary">Git</div>
-                        <div className="badge badge-primary">Github</div>
-                        <div className="badge badge-primary">Postman</div>
-                        <div className="badge badge-primary">Docker</div>
-                        <div className="badge badge-primary">Kubernetes</div>
-                        <div className="badge badge-primary">Azure</div>
-                        <div className="badge badge-primary">AWS</div>
-                    </div>
-                </div>
-                <div>
-                    <h3>Methodologies & Practices</h3>
-                    <div className="flex flex-wrap gap-2">
-                        <div className="badge badge-primary">Agile</div>
-                        <div className="badge badge-primary">Waterfall</div>
-                        <div className="badge badge-primary">System Design</div>
-                        <div className="badge badge-primary">Code Review</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
