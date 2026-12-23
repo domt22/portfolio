@@ -23,7 +23,7 @@ const projects = [
 
 export function Projects() {
   return (
-    <section id="projects" className="py-32 px-6 bg-base-100 w-full">
+    <section id="projects" className="py-20 md:py-32 px-6 bg-base-100 w-full">
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
         <div className="mb-5">
@@ -33,7 +33,7 @@ export function Projects() {
         </div>
 
         {/* Projects List - Vertical Stack for high-end feel */}
-        <div className="flex flex-lag flex-col divide-y divide-base-300">
+        <div className="flex flex-col divide-y divide-base-300">
           {projects.map((p, idx) => (
             <div 
               key={idx} 
@@ -41,7 +41,7 @@ export function Projects() {
               {/* Project Title & Status */}
               <div className="lg:col-span-5">
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="text-xs font-bold uppercase tracking-widiter text-primary">
+                  <span className="text-xs font-bold uppercase tracking-widest text-primary">
                     {p.status}
                   </span>
                   <span className="h-px w-8 bg-base-content/20" />
