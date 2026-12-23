@@ -30,37 +30,37 @@ export function Footer() {
     <footer id="contact" className="bg-base-100 pt-32 pb-12 px-6 border-t border-base-300">
 		<div className="max-w-6xl mx-auto">
 			{/* Main Footer Content */}
-			<div className="grid grid-cols-1 md:grid-cols-2 gap-16 mb-20">
+			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_auto] gap-16 mb-20">
 				{/* Left Side: The Call to Action */}
-				<div>
-				<h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-base-content mb-6">
+				<div className="text-center md:text-left">
+				<h2 className="text-4xl lg:text-5xl font-bold tracking-tighter text-base-content mb-6">
 					Let's build <br />
 					<span className="text-primary">something great.</span>
 				</h2>
-					<p className="text-lg text-base-content/60 max-w-sm">
+					<p className="text-lg text-base-content/60 max-w-sm mx-auto md:mx-0">
 						Currently open to new opportunities and interesting collaborations.
 					</p>
 				</div>
 
 				{/* Right Side: The Links */}
-				<div className="flex flex-col md:items-end justify-center">
-					<div className="flex flex-wrap gap-x-8 gap-y-4 text-lg font-medium text-base-content/70">
-						<div className="flex gap-3">
-							<GithubIcon></GithubIcon>
-							<a href="https://github.com/domt22" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors duration-300">GitHub</a>
-						</div>
-						<div className="flex gap-3">
-							<LinkedinIcon></LinkedinIcon>
-							<a href="https://www.linkedin.com/in/dom-tiapkov/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors duration-300">LinkedIn</a>
-						</div>
-						<div className="flex gap-3">
-							<MailIcon></MailIcon>
-							<a href="mailto:tiapkov.dom@gmail.com" className="hover:text-primary transition-colors duration-300">Email</a>
-						</div>
-						<div className="flex gap-3">
-							<FileDownIcon></FileDownIcon>
-							<a href="#" download className="hover:text-primary transition-colors duration-300">Resume</a>
-						</div>
+				<div className="flex flex-col items-center md:items-end justify-center">
+					<div className="grid grid-cols-2 w-fit lg:flex gap-x-8 gap-y-4 text-lg font-medium text-base-content/70">
+						<a href="https://github.com/domt22" target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-primary transition-colors duration-300">
+							<GithubIcon />
+							GitHub
+						</a>
+						<a href="https://www.linkedin.com/in/dom-tiapkov/" target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-primary transition-colors duration-300">
+							<LinkedinIcon />
+							LinkedIn
+						</a>
+						<a href="mailto:tiapkov.dom@gmail.com" className="flex gap-3 hover:text-primary transition-colors duration-300">
+							<MailIcon />
+							Email
+						</a>
+						<a href="#" download className="flex gap-3 hover:text-primary transition-colors duration-300">
+							<FileDownIcon />
+							Resume
+						</a>
 					</div>
 				</div>
 			</div>
