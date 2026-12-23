@@ -57,7 +57,7 @@ export function Footer() {
 							<MailIcon />
 							Email
 						</a>
-						<a href="#" download className="flex gap-3 hover:text-primary transition-colors duration-300">
+						<a href="/resume.pdf" download className="flex gap-3 hover:text-primary transition-colors duration-300">
 							<FileDownIcon />
 							Resume
 						</a>
