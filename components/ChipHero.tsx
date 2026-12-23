@@ -1,16 +1,33 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import {
   ContactShadows,
   Environment,
   Float,
+  Instance,
+  Instances,
+  Lightformer,
   PresentationControls,
   RoundedBox,
   Text,
 } from '@react-three/drei';
 import * as THREE from 'three';
+
+// The three segments that make up each formed DIP lead
+const LEAD_SEGMENTS: {
+  size: [number, number, number];
+  dx: number;
+  y: number;
+  color: string;
+  metalness: number;
+  roughness: number;
+}[] = [
+  { size: [0.14, 0.035, 0.11], dx: 0.02, y: 0.02, color: '#cbd5e1', metalness: 0.92, roughness: 0.2 },
+  { size: [0.035, 0.2, 0.1], dx: 0.08, y: -0.08, color: '#cbd5e1', metalness: 0.92, roughness: 0.2 },
+  { size: [0.03, 0.16, 0.05], dx: 0.08, y: -0.24, color: '#94a3b8', metalness: 0.9, roughness: 0.25 },
+];
 
 function Dip18Microcontroller() {
   const pins = useMemo<[number, number][]>(() => {
@@ -27,7 +44,7 @@ function Dip18Microcontroller() {
   return (
     <group position={[0.1, 0.1, 0.18]} rotation={[0.15, 0.25, -0.18]}>
       {/* Matte Black Epoxy DIP-18 Body */}
-      <mesh castShadow receiveShadow>
+      <mesh>
         <boxGeometry args={[0.76, 0.26, 2.38]} />
         <meshStandardMaterial color="#181a1f" roughness={0.55} metalness={0.12} />
       </mesh>
@@ -51,37 +68,33 @@ function Dip18Microcontroller() {
       </mesh>
 
       {/* Chip Silkscreen Marking */}
-      <Text
-        position={[0.02, 0.15, 0.08]}
-        rotation={[-Math.PI / 2, 0, Math.PI / 2]}
-        fontSize={0.13}
-        color="#cbd5e1"
-        anchorX="center"
-        anchorY="middle"
-      >
-        PIC16F628A-I/P
-      </Text>
+      <Suspense fallback={null}>
+        <Text
+          position={[0.02, 0.15, 0.08]}
+          rotation={[-Math.PI / 2, 0, Math.PI / 2]}
+          fontSize={0.13}
+          color="#cbd5e1"
+          anchorX="center"
+          anchorY="middle"
+        >
+          PIC16F628A-I/P
+        </Text>
+      </Suspense>
 
-      {/* 18 Formed Tin-Plated DIP Leads */}
-      {pins.map(([x, z], idx) => {
-        const side = x < 0 ? -1 : 1;
-        return (
-          <group key={idx} position={[x, -0.02, z]}>
-            <mesh position={[side * 0.02, 0.04, 0]}>
-              <boxGeometry args={[0.14, 0.035, 0.11]} />
-              <meshStandardMaterial color="#cbd5e1" metalness={0.92} roughness={0.2} />
-            </mesh>
-            <mesh position={[side * 0.08, -0.06, 0]}>
-              <boxGeometry args={[0.035, 0.2, 0.1]} />
-              <meshStandardMaterial color="#cbd5e1" metalness={0.92} roughness={0.2} />
-            </mesh>
-            <mesh position={[side * 0.08, -0.22, 0]}>
-              <boxGeometry args={[0.03, 0.16, 0.05]} />
-              <meshStandardMaterial color="#94a3b8" metalness={0.9} roughness={0.25} />
-            </mesh>
-          </group>
-        );
-      })}
+      {/* 18 Formed Tin-Plated DIP Leads (instanced: 3 draw calls) */}
+      {LEAD_SEGMENTS.map((seg, n) => (
+        <Instances key={n} limit={pins.length} frustumCulled={false}>
+          <boxGeometry args={seg.size} />
+          <meshStandardMaterial
+            color={seg.color}
+            metalness={seg.metalness}
+            roughness={seg.roughness}
+          />
+          {pins.map(([x, z], i) => (
+            <Instance key={i} position={[x + Math.sign(x) * seg.dx, seg.y, z]} />
+          ))}
+        </Instances>
+      ))}
     </group>
   );
 }
@@ -108,7 +121,7 @@ function FirmwareCodeCard() {
   return (
     <group position={[-1.25, 0.72, -1.05]} rotation={[0.08, 0.22, 0.04]}>
       {/* Dark Slate Glass Terminal Card (contrasts sharply against sand/tan) */}
-      <RoundedBox args={[1.95, 1.38, 0.05]} radius={0.08} smoothness={4} castShadow>
+      <RoundedBox args={[1.95, 1.38, 0.05]} radius={0.08} smoothness={4}>
         <meshStandardMaterial
           color="#141820"
           roughness={0.25}
@@ -136,18 +149,20 @@ function FirmwareCodeCard() {
       ))}
 
       {/* Embedded C Register Code Lines */}
-      {codeLines.map((line, i) => (
-        <Text
-          key={i}
-          position={[-0.82, 0.34 - i * 0.145, 0.034]}
-          fontSize={0.088}
-          color={line.color}
-          anchorX="left"
-          anchorY="middle"
-        >
-          {line.text}
-        </Text>
-      ))}
+      <Suspense fallback={null}>
+        {codeLines.map((line, i) => (
+          <Text
+            key={i}
+            position={[-0.82, 0.34 - i * 0.145, 0.034]}
+            fontSize={0.088}
+            color={line.color}
+            anchorX="left"
+            anchorY="middle"
+          >
+            {line.text}
+          </Text>
+        ))}
+      </Suspense>
 
       {/* Blinking Terminal Cursor */}
       <mesh ref={cursorRef} position={[-0.68, -0.53, 0.034]}>
@@ -161,7 +176,7 @@ function FirmwareCodeCard() {
 function OledBreakoutModule() {
   return (
     <group position={[-1.42, -0.58, 0.35]} rotation={[0.3, 0.42, 0.18]}>
-      <mesh castShadow>
+      <mesh>
         <boxGeometry args={[1.1, 0.06, 1.05]} />
         <meshStandardMaterial color="#0f294a" roughness={0.4} metalness={0.2} />
       </mesh>
@@ -175,15 +190,17 @@ function OledBreakoutModule() {
           metalness={0.8}
         />
       </mesh>
-      <Text
-        position={[-0.38, 0.068, -0.14]}
-        rotation={[-Math.PI / 2, 0, 0]}
-        fontSize={0.075}
-        color="#38bdf8"
-        anchorX="left"
-      >
-        {'0x3C: READY'}
-      </Text>
+      <Suspense fallback={null}>
+        <Text
+          position={[-0.38, 0.068, -0.14]}
+          rotation={[-Math.PI / 2, 0, 0]}
+          fontSize={0.075}
+          color="#38bdf8"
+          anchorX="left"
+        >
+          {'0x3C: READY'}
+        </Text>
+      </Suspense>
       {[
         [-0.14, 0.066, 0.04, 0.56],
         [-0.22, 0.066, 0.18, 0.38],
@@ -211,7 +228,7 @@ function OledBreakoutModule() {
 function RotaryEncoderUnit() {
   return (
     <group position={[1.38, 0.72, -0.25]} rotation={[0.4, -0.45, -0.25]}>
-      <mesh castShadow>
+      <mesh>
         <boxGeometry args={[0.68, 0.24, 0.68]} />
         <meshStandardMaterial color="#64748b" metalness={0.88} roughness={0.25} />
       </mesh>
@@ -219,7 +236,7 @@ function RotaryEncoderUnit() {
         <cylinderGeometry args={[0.18, 0.18, 0.18, 24]} />
         <meshStandardMaterial color="#cbd5e1" metalness={0.9} roughness={0.22} />
       </mesh>
-      <mesh position={[0, 0.44, 0]} castShadow>
+      <mesh position={[0, 0.44, 0]}>
         <cylinderGeometry args={[0.11, 0.11, 0.34, 24]} />
         <meshStandardMaterial color="#e2e8f0" metalness={0.94} roughness={0.18} />
       </mesh>
@@ -247,7 +264,7 @@ function QuartzCrystalAndPassives() {
     <>
       {/* 20MHz HC-49S Metal Quartz Crystal */}
       <group position={[1.28, -0.68, 0.55]} rotation={[-0.3, 0.5, 0.45]}>
-        <mesh castShadow>
+        <mesh>
           <boxGeometry args={[0.52, 0.18, 0.22]} />
           <meshStandardMaterial color="#cbd5e1" metalness={0.95} roughness={0.16} />
         </mesh>
@@ -261,7 +278,7 @@ function QuartzCrystalAndPassives() {
 
       {/* Axial Carbon-Film Resistor */}
       <group position={[0.18, -1.05, 0.68]} rotation={[0.25, -0.35, 0.38]}>
-        <mesh rotation={[0, 0, Math.PI / 2]} castShadow>
+        <mesh rotation={[0, 0, Math.PI / 2]}>
           <cylinderGeometry args={[0.085, 0.085, 0.38, 20]} />
           <meshStandardMaterial color="#c29b61" roughness={0.45} />
         </mesh>
@@ -282,7 +299,7 @@ function QuartzCrystalAndPassives() {
         </mesh>
       </group>
 
-            {/* 5mm Glowing Status LED */}
+      {/* 5mm Glowing Status LED */}
       <group position={[0.72, 1.18, 0.38]} rotation={[-0.35, -0.25, -0.3]}>
         <mesh position={[0, 0.14, 0]}>
           <sphereGeometry args={[0.14, 20, 20]} />
@@ -370,46 +387,73 @@ function HardwareCluster({ isHovered }: { isHovered: boolean }) {
 }
 
 export default function ChipHero() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
+  const [inView, setInView] = useState(true);
+  const [isTouch, setIsTouch] = useState(false);
+
+  useEffect(() => {
+    // Touch devices: no drag or tilt, so swipes scroll the page
+    const media = window.matchMedia('(pointer: coarse)');
+    const updateTouch = () => setIsTouch(media.matches);
+    updateTouch();
+    media.addEventListener('change', updateTouch);
+
+    // Stop rendering while the hero is off screen
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    if (containerRef.current) observer.observe(containerRef.current);
+
+    return () => {
+      media.removeEventListener('change', updateTouch);
+      observer.disconnect();
+    };
+  }, []);
 
   return (
     <div
+      ref={containerRef}
       onPointerEnter={() => setIsHovered(true)}
       onPointerLeave={() => setIsHovered(false)}
-      className="relative -m-8 aspect-square w-[calc(100%+4rem)] max-w-116 cursor-grab select-none active:cursor-grabbing lg:-m-12 lg:w-[calc(100%+6rem)] lg:max-w-148 mask-[radial-gradient(ellipse_at_center,black_62%,transparent_76%)]"
-      
+      className="relative -m-8 aspect-square w-[calc(100%+4rem)] max-w-116 cursor-grab select-none active:cursor-grabbing pointer-coarse:cursor-auto pointer-coarse:touch-pan-y pointer-coarse:[&_canvas]:touch-pan-y! lg:-m-12 lg:w-[calc(100%+6rem)] lg:max-w-148 mask-[radial-gradient(ellipse_at_center,black_62%,transparent_76%)]"
     >
       <Canvas
-        shadows
-        dpr={[1, 2]}
+        frameloop={inView ? 'always' : 'never'}
+        dpr={[1, 1.5]}
         gl={{ alpha: true, antialias: true }}
-        camera={{ position: [0, 0.45, 7.5], fov: 35 }}
+        camera={{ position: [0, 0.45, 6.8], fov: 35 }}
       >
         <ambientLight intensity={0.45} />
-        <directionalLight position={[5, 8, 5]} intensity={2.2} castShadow />
+        <directionalLight position={[5, 8, 5]} intensity={2.2} />
         <pointLight position={[-4, 2, 3]} intensity={1.1} color="#10b981" />
 
         <PresentationControls
+          enabled={!isTouch}
           global={false}
           snap
           rotation={[0, 0, 0]}
           polar={[-Math.PI / 4, Math.PI / 4]}
           azimuth={[-Math.PI / 3, Math.PI / 3]}
         >
-          <HardwareCluster isHovered={isHovered} />
+          <HardwareCluster isHovered={isHovered && !isTouch} />
         </PresentationControls>
 
         <ContactShadows
+          frames={1}
+          resolution={256}
           position={[0, -1.55, 0]}
           opacity={0.32}
           scale={5.2}
           blur={3.2}
           far={3.5}
         />
-        <Environment preset="city" />
+        {/* Reflections built in code, so there is no HDR file to download */}
+        <Environment resolution={64}>
+          <color attach="background" args={['#5b616b']} />
+          <Lightformer intensity={3} position={[0, 5, 2]} scale={[8, 3, 1]} target={[0, 0, 0]} />
+          <Lightformer intensity={1.5} position={[-5, 1, 2]} scale={[2, 6, 1]} target={[0, 0, 0]} />
+          <Lightformer intensity={1.5} color="#ffe8c7" position={[5, 0, 1]} scale={[2, 5, 1]} target={[0, 0, 0]} />
+        </Environment>
       </Canvas>
     </div>
   );
 }
-
-
