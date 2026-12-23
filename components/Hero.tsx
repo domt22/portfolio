@@ -1,33 +1,46 @@
-import Image from "next/image";
+import ChipHeroLoader from "./ChipHeroLoader";
 
 export function Hero() {
-    return (
-        <section id="hero" className="hero bg-base-200 min-h-full">
-            <div className="hero-content max-w-[85vw] flex-col lg:flex-row-reverse">
-                <div className="hover-3d ml-5 mr-5">
-                    {/* content */}
-                    <figure className="max-w-200 rounded-2xl">
-                        <Image src="/images/placeholder.jpg" alt="Hero Image" width={600} height={600} loading="eager"></Image>
-                    </figure>
-                    {/* 8 empty divs needed for the 3D effect */}
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                </div>
-                <div>
-                    <h1 className="text-5xl font-bold">Dominykas Tiapkov</h1>
-                    <p className="py-6">
-                        Computer Science student attending Lakehead University passionate about building software, exploring systems, and developing solutions that bridge backend engineering with embedded technology.
-                    </p>
-                    <a href="#projects" className="btn btn-primary m-5 ml-0">View my projects</a>
-                    <a href="#contact" className="btn btn-secondary">Contact me</a>
-                </div>
+  return (
+    <section id="hero" className="relative min-h-full flex items-center overflow-hidden bg-base-100">
+      <div className="container mx-auto px-6 md:px-12 py-12 md:py-20">
+        <div className="flex flex-col-reverse lg:flex-row-reverse items-center gap-15 lg:gap-30">
+          
+          {/* 3D Container */}
+          <div className="perspective-1000 w-full max-w-100 lg:max-w-125">
+            <ChipHeroLoader />
+          </div>
+
+          {/* Text Content */}
+          <div className="flex flex-col text-center lg:text-left space-y-6 max-w-2xl">
+            <div className="space-y-2">
+              <span className="text-primary font-mono text-sm tracking-widest uppercase">Available for opportunities</span>
+              <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-base-content">
+                Dominykas <span className="text-primary">Tiapkov</span>
+              </h1>
+              <h2 className="text-2xl md:text-3xl font-medium text-base-content/80">
+                Software & Embedded Engineer
+              </h2>
             </div>
-        </section>
-    );
+
+            <p className="text-lg md:text-xl text-base-content/70 leading-relaxed">
+              Computer Science student at Lakehead University. 
+              Passionate about building robust software, exploring systems, 
+              and developing solutions that bridge backend engineering with embedded technology.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+              <a href="#projects" className="btn btn-primary px-8">
+                View my projects
+              </a>
+              <a href="#contact" className="btn btn-outline btn-secondary px-8">
+                Contact me
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
 }
