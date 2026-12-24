@@ -18,15 +18,14 @@ export function Hero() {
               <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-base-content">
                 Dominykas <span className="text-primary">Tiapkov</span>
               </h1>
-              <h2 className="text-2xl md:text-3xl font-medium text-base-content/80">
+              <h3 className="text-2xl md:text-3xl font-medium text-base-content/80">
                 Software & Embedded Developer
-              </h2>
+              </h3>
             </div>
 
             <p className="text-lg md:text-xl text-base-content/70 leading-relaxed">
-              Computer Science student at Lakehead University. 
-              Passionate about building robust software, exploring systems, 
-              and developing solutions that bridge backend engineering with embedded technology.
+              Computer Science student at Lakehead University who enjoys experimenting with how systems work under the hood. 
+              Everything from backend software development to integrating it with front-end interfaces or embedded devices.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">

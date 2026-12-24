@@ -5,7 +5,7 @@ const skillCategories = [
   },
   {
     title: "Frameworks",
-    skills: ["Spring Boot", "Next.js", "React.js", "Node.js", "Express"]
+    skills: ["Spring Boot", "Next.js", "React", "Node.js", "Express", "ESP-IDF"]
   },
   {
     title: "Databases",
@@ -13,7 +13,7 @@ const skillCategories = [
   },
   {
     title: "Tools",
-    skills: ["Git", "GitHub", "Postman", "Docker", "Kubernetes", "Azure", "AWS"]
+    skills: ["Git", "GitHub", "Postman", "Docker", "Kubernetes", "Azure", "AWS", "Linux"]
   },
   {
     title: "Practices",
@@ -26,13 +26,12 @@ export function Skills() {
     <section id="skills" className="py-20 md:py-32 px-6 bg-base-100 w-full flex flex-col items-center">
       <div className="max-w-6xl w-full">
         {/* Section Header - Minimalist & Bold */}
-        <div className="mb-12 md:mb-24 text-center md:text-left">
+        <div className="mb-6 md:mb-12 text-center md:text-left">
           <h2 className="text-5xl md:text-7xl font-bold tracking-tighter text-base-content">
             Skills.
           </h2>
           <p className="mt-6 text-lg text-base-content/70 max-w-lg mx-auto md:mx-0 leading-relaxed">
-            Specializing in building scalable, high-performance backend systems
-            and modern, interactive web interfaces.
+            The tools and practices that I work with.
           </p>
         </div>
 

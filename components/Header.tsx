@@ -30,8 +30,8 @@ export function Header() {
                     <div className="navbar-center hidden lg:flex">
                         <ul className="menu menu-horizontal px-1 gap-2">
                             <li><a href="#about" className="hover:text-primary transition-colors rounded-xl">About</a></li>
-                            <li><a href="#skills" className="hover:text-primary transition-colors rounded-xl">Skills</a></li>
                             <li><a href="#projects" className="hover:text-primary transition-colors rounded-xl">Projects</a></li>
+                            <li><a href="#skills" className="hover:text-primary transition-colors rounded-xl">Skills</a></li>
                             <li><a href="#contact" className="hover:text-primary transition-colors rounded-xl">Contact</a></li>
                         </ul>
                     </div>

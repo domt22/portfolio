@@ -34,11 +34,11 @@ export function Footer() {
 				{/* Left Side: The Call to Action */}
 				<div className="text-center md:text-left">
 				<h2 className="text-4xl lg:text-5xl font-bold tracking-tighter text-base-content mb-6">
-					Let&apos;s build <br />
+					Let's build <br />
 					<span className="text-primary">something great.</span>
 				</h2>
 					<p className="text-lg text-base-content/60 max-w-sm mx-auto md:mx-0">
-						Currently open to new opportunities and interesting collaborations.
+						Looking for software, backend or embedded roles. Feel free to reach out.
 					</p>
 				</div>
 

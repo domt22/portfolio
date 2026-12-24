@@ -30,7 +30,7 @@ const EDUCATION: TimelineEntry[] = [
   {
     period: '2020 - 2024',
     title: 'High School Diploma',
-    institution: 'Secondary Education',
+    institution: 'St Joan of Arc',
     description: 'Foundational studies in mathematics and computer science fundamentals.',
     icon: <FaGraduationCap className="text-primary" />,
   },
@@ -38,11 +38,11 @@ const EDUCATION: TimelineEntry[] = [
 
 const EXPERIENCE: TimelineEntry[] = [
   {
-    period: '2026 - Present',
-    title: 'Independent Systems & Software Engineering',
+    period: '2024 - Present',
+    title: 'Personal Projects',
     institution: 'Personal Lab & Open-Source Builds',
     description:
-      'Building a bare-metal ESP32 hardware security vault, architecting a Spring Boot & PostgreSQL REST API, and provisioning a Linux homelab on a Dell Precision 3430.',
+      'Building an ESP32 password vault in C/C++ and a REST API with Spring Boot and PostgreSQL, and running my own Linux homelab on a Dell Precision 3430.',
     icon: <FaMicrochip className="text-primary" />,
   },
   {
@@ -50,7 +50,7 @@ const EXPERIENCE: TimelineEntry[] = [
     title: 'Team Member',
     institution: 'Tim Hortons',
     description:
-      'Delivered reliable customer service and fast-paced team execution while completing post-secondary computer science coursework.',
+      'Serving customers and working as a team through bust rushes, while balancing shifts with my studies.',
     icon: <FaBriefcase className="text-primary" />,
   },
 ];
@@ -79,20 +79,17 @@ export function About() {
           </div>
 
           <div className="lg:col-span-7">
-            <h3 className="text-4xl md:text-5xl font-bold tracking-tighter text-base-content mb-6 leading-tight">
-              Bridging the gap between{' '}
-              <span className="text-base-content/40">code and hardware.</span>
-            </h3>
+            <h2 className="mb-6 text-5xl md:text-7xl font-bold tracking-tighter text-base-content">
+              About.
+            </h2>
             <div className="space-y-5 text-lg text-base-content/70 leading-relaxed">
               <p>
-                I&apos;m a Computer Science student at{' '}
-                <span className="text-base-content font-medium">Lakehead University</span> with a
-                strong interest in backend development, embedded systems, and infrastructure.
+                Outside of my coursework at Lakehead University, I spend a lot of time building projects to see how software behaves from the hardware layer up to the browser.
+                Recently that has meant writing C and C++ firmware for an ESP32 hardware security vault alongside running my own Ubuntu homelab to self-host web apps.
               </p>
               <p>
-                I build practical projects across layers of the stack—from{' '}
-                <span className="text-base-content/90">Spring Boot APIs</span> to{' '}
-                <span className="text-base-content/90">ESP32-based embedded devices</span>.
+                Whether I am debugging low-level communiation protocols or connecting a backend service to a frontend, I enjoy understanding how the whole system fits together.
+                I am currently looking for software engineering, backend, or embedded opportunities where I can build reliable tools with a collaborative team.
               </p>
               <div className="pt-3">
                 <a
@@ -113,13 +110,13 @@ export function About() {
         {/* BOTTOM SECTION: Timeline */}
         <div className="mt-20 pt-20 border-t border-base-300">
           <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold tracking-tighter text-base-content">The Journey</h2>
+            <h2 className="text-3xl font-bold tracking-tighter text-base-content">Experience and Education</h2>
             <p className="text-base-content/70 mt-2">
-              A timeline of my academic and technical evolution.
+              A timeline of my academic and technical progression.
             </p>
           </div>
 
-          <div role="tablist" aria-label="Journey section" className="flex justify-center mb-16">
+          <div role="tablist" aria-label="Timeline section" className="flex justify-center mb-16">
             <div className="bg-base-200 p-1.5 rounded-2xl inline-flex">
               <button
                 type="button"
