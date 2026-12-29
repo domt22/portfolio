@@ -40,7 +40,7 @@ export function Skills() {
           {skillCategories.map((category, idx) => (
             <div key={idx} className="flex flex-col space-y-4 md:space-y-8 w-[calc((100%-1.5rem)/2)] md:w-[calc((100%-4rem)/3)] lg:w-auto">
               {/* Category Label - Small, uppercase, spaced out */}
-              <h3 className="text-xs uppercase tracking-widest sm:tracking-[0.3em] text-primary font-bold opacity-80">
+              <h3 className="text-xs uppercase tracking-widest sm:tracking-[0.3em] text-primary font-bold">
                 {category.title}
               </h3>
 

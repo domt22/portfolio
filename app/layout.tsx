@@ -13,8 +13,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://domtiapkov.com"),
   title: "Dominykas Tiapkov | Portfolio",
   description: "Computer Science student at Lakehead University building backend and embedded projects.",
+  openGraph: {
+    title: "Dominykas Tiapkov | Portfolio",
+    description: "Explore my software development, backend, and embedded systems projects.",
+    url: "/",
+    siteName: "Dominykas Tiapkov",
+    type: "website",
+  }
 };
 
 export const viewport: Viewport = {

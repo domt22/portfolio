@@ -34,10 +34,10 @@ export function Footer() {
 				{/* Left Side: The Call to Action */}
 				<div className="text-center md:text-left">
 				<h2 className="text-4xl lg:text-5xl font-bold tracking-tighter text-base-content mb-6">
-					Let's build <br />
+					Let&apos;s build <br />
 					<span className="text-primary">something great.</span>
 				</h2>
-					<p className="text-lg text-base-content/60 max-w-sm mx-auto md:mx-0">
+					<p className="text-lg text-base-content/70 max-w-sm mx-auto md:mx-0">
 						Looking for software, backend or embedded roles. Feel free to reach out.
 					</p>
 				</div>
@@ -72,6 +72,10 @@ export function Footer() {
 					<span className="hover:text-primary transition-colors cursor-default">Available for work</span>
 				</div>
 			</div>
+			<p className="mt-4 text-center text-xs text-base-content/70">
+				This site uses Cloudflare Web Analytics to count visits, without cookies.
+				Hosting and content providers may log technical details such as IP addresses.
+			</p>
 		</div>
     </footer>
   );

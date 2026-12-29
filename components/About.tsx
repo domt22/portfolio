@@ -50,7 +50,7 @@ const EXPERIENCE: TimelineEntry[] = [
     title: 'Team Member',
     institution: 'Tim Hortons',
     description:
-      'Serving customers and working as a team through bust rushes, while balancing shifts with my studies.',
+      'Serving customers and working as a team through busy rushes, while balancing shifts with my studies.',
     icon: <FaBriefcase className="text-primary" />,
   },
 ];
@@ -69,7 +69,7 @@ export function About() {
               <Image
                 className="w-full h-auto object-cover transition-transform duration-700"
                 src="/images/placeholder.jpg"
-                alt="Dominykas Tiapkov"
+                alt="Picture of me (Dominykas Tiapkov)"
                 width={500}
                 height={600}
                 sizes="(min-width: 1024px) 450px, (min-width: 432px) 384px, 90vw"
@@ -88,7 +88,7 @@ export function About() {
                 Recently that has meant writing C and C++ firmware for an ESP32 hardware security vault alongside running my own Ubuntu homelab to self-host web apps.
               </p>
               <p>
-                Whether I am debugging low-level communiation protocols or connecting a backend service to a frontend, I enjoy understanding how the whole system fits together.
+                Whether I am debugging low-level communication protocols or connecting a backend service to a frontend, I enjoy understanding how the whole system fits together.
                 I am currently looking for software engineering, backend, or embedded opportunities where I can build reliable tools with a collaborative team.
               </p>
               <div className="pt-3">
@@ -171,7 +171,7 @@ export function About() {
                       {item.institution && (
                         <p className="text-base-content/70 font-medium mt-1">{item.institution}</p>
                       )}
-                      <p className="text-base-content/60 mt-2">{item.description}</p>
+                      <p className="text-base-content/70 mt-2">{item.description}</p>
                     </div>
 
                     <div className="z-10 w-12 h-12 rounded-full bg-base-100 border-4 border-base-200 flex items-center justify-center text-xl shadow-sm group-hover:border-primary transition-all duration-500 order-1 md:order-2 my-3 md:my-0">

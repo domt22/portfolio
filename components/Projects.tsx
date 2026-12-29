@@ -53,7 +53,7 @@ export function Projects() {
 
               {/* Project Description */}
               <div className="lg:col-span-4">
-                <p className="text-lg text-base-content/60 leading-relaxed">
+                <p className="text-lg text-base-content/70 leading-relaxed">
                   {p.description}
                 </p>
               </div>
