@@ -15,6 +15,9 @@ import {
 } from '@react-three/drei';
 import * as THREE from 'three';
 
+// Self-hosted so the 3D text does not download its default font from a third-party CDN
+const TEXT_FONT = '/fonts/Geist-Regular.ttf';
+
 // The three segments that make up each formed DIP lead
 const LEAD_SEGMENTS: {
   size: [number, number, number];
@@ -70,6 +73,7 @@ function Dip18Microcontroller() {
       {/* Chip Silkscreen Marking */}
       <Suspense fallback={null}>
         <Text
+          font={TEXT_FONT}
           position={[0.02, 0.15, 0.08]}
           rotation={[-Math.PI / 2, 0, Math.PI / 2]}
           fontSize={0.13}
@@ -152,6 +156,7 @@ function FirmwareCodeCard() {
       <Suspense fallback={null}>
         {codeLines.map((line, i) => (
           <Text
+            font={TEXT_FONT}
             key={i}
             position={[-0.82, 0.34 - i * 0.145, 0.034]}
             fontSize={0.088}
@@ -192,6 +197,7 @@ function OledBreakoutModule() {
       </mesh>
       <Suspense fallback={null}>
         <Text
+          font={TEXT_FONT}
           position={[-0.38, 0.068, -0.14]}
           rotation={[-Math.PI / 2, 0, 0]}
           fontSize={0.075}
