@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const currentYear = new Date().getFullYear();
 
 // SVG Icons
@@ -73,8 +75,8 @@ export function Footer() {
 				</div>
 			</div>
 			<p className="mt-4 text-center text-xs text-base-content/70">
-				This site uses Cloudflare Web Analytics to count visits, without cookies.
-				Hosting and content providers may log technical details such as IP addresses.
+			This site uses cookie-free analytics.{" "}
+			<Link href="/privacy" className="underline hover:text-primary">Privacy Policy</Link>
 			</p>
 		</div>
     </footer>
