@@ -11,7 +11,7 @@ export default function Privacy() {
       <Link href="/" className="text-primary hover:underline">← Back to home</Link>
 
       <h1 className="text-4xl font-bold tracking-tighter mt-8">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-base-content/70">Last updated: December 2026</p>
+      <p className="mt-2 text-sm text-base-content/70">Last updated: January 2027</p>
 
       <p className="mt-6">
         This is the personal portfolio of Dominykas Tiapkov. I collect as little data as possible.
